@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bootstrap Example</title>
+<link
+href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+rel="stylesheet">
+</head>
+
+<body>
+<div class="bg-dark jumbotron text-center text-white">
+  <h2>Profile</h2>
+    <ul class="nav nav-tabs">
+  <li class="nav-item">
+    <a class="nav-link" href="index.html">profile</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="makanan.html">Makanan Favoritr</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="kampus.html">Kampus</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="contac.html">contact</a>
+  </li>
+</ul>
+</div> 
+
+<div class="container mt-5">
+
+    <h3 class="text-center mb-4">Formulir Kontak</h3>
+
+    <form id="formKontak">
+
+        <div class="form-group">
+            <label>Nama</label>
+            <input type="text" id="nama" class="form-control" placeholder="Nama">
+        </div>
+
+        <div class="form-group">
+            <label>No HP</label>
+            <input type="text" id="hp" class="form-control" placeholder="08">
+        </div>
+
+        <div class="form-group">
+            <label>Instagram</label>
+            <input type="text" id="ig" class="form-control" placeholder="contoh: Nama IG">
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Simpan
+        </button>
+
+    </form>
+
+</div>
+
+<div class="container mt-5">
+
+    <h3>Data Kontak</h3>
+
+    <table class="table table-bordered table-striped mt-3">
+
+        <thead class="thead-dark">
+            <tr>
+                <th>Nama</th>
+                <th>No HP</th>
+                <th>Instagram</th>
+            </tr>
+        </thead>
+
+        <tbody id="hasilData">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+document.getElementById("formKontak").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    var nama = document.getElementById("nama").value;
+    var hp = document.getElementById("hp").value;
+    var ig = document.getElementById("ig").value;
+
+    if(nama == "" || hp == "" || ig == ""){
+        alert("Semua data harus diisi");
+        return;
+    }
+
+    var linkIG = "https://instagram.com/" + ig;
+
+    var baris = document.createElement("tr");
+
+    baris.innerHTML = `
+        <td>${nama}</td>
+        <td>${hp}</td>
+        <td>
+            <a href="${linkIG}" target="_blank">
+                @${ig}
+            </a>
+        </td>
+    `;
+
+    document.getElementById("hasilData").appendChild(baris);
+
+
+    document.getElementById("formKontak").reset();
+
+});
+
+</script>
+</body>
+</html>
